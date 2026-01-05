@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم دبیرخانه اداری</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Samim&display=swap');
+        
+        :root {
+            --primary-color: #1a5fb4;
+            --secondary-color: #26a269;
+            --danger-color: #c01c28;
+            --warning-color: #f5c211;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-color: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', 'Samim', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0d4a9e);
+            color: white;
+            padding: 35px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+        
+        .header-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 25px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.4rem;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 10px;
+        }
+        
+        .menu button {
+            width: 100%;
+            text-align: right;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            color: #555;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .menu button:hover, .menu button.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .menu button i {
+            font-size: 1.2rem;
+        }
+        
+        .content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-height: 600px;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input {
+            width: auto;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: #f8fafc;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0d4a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #333;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .letter-type {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .incoming {
+            background-color: rgba(38, 162, 105, 0.15);
+            color: var(--secondary-color);
+        }
+        
+        .outgoing {
+            background-color: rgba(26, 95, 180, 0.15);
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .search-box input {
+            flex: 1;
+        }
+        
+        .backup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .backup-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        
+        .backup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card.incoming-stat {
+            border-top-color: var(--secondary-color);
+        }
+        
+        .stat-card.outgoing-stat {
+            border-top-color: var(--primary-color);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .stat-card.incoming-stat .stat-number {
+            color: var(--secondary-color);
+        }
+        
+        .stat-card.outgoing-stat .stat-number {
+            color: var(--primary-color);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification.success {
+            background-color: var(--secondary-color);
+        }
+        
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+        
+        .notification.info {
+            background-color: var(--primary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .attachments-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .attachments-list li {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .attachments-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .no-attachments {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .file-icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 سیستم دبیرخانه اداری</h1>
+            <p class="header-subtitle">مدیریت حرفه‌ای نامه‌های صادره و وارده با قابلیت بایگانی، جستجو و پشتیبان‌گیری</p>
+        </header>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <h2>منوی اصلی</h2>
+                <ul class="menu">
+                    <li><button class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> داشبورد</button></li>
+                    <li><button data-section="new-letter"><i class="fas fa-pen-fancy"></i> ثبت نامه جدید</button></li>
+                    <li><button data-section="incoming-letters"><i class="fas fa-inbox"></i> نامه‌های وارده</button></li>
+                    <li><button data-section="outgoing-letters"><i class="fas fa-paper-plane"></i> نامه‌های صادره</button></li>
+                    <li><button data-section="search"><i class="fas fa-search"></i> جستجوی نامه</button></li>
+                    <li><button data-section="backup"><i class="fas fa-database"></i> پشتیبان‌گیری و بازیابی</button></li>
+                </ul>
+            </aside>
+            
+            <main class="content">
+                <!-- داشبورد -->
+                <section id="dashboard" class="content-section active">
+                    <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> داشبورد</h2>
+                    
+                    <div class="stats">
+                        <div class="stat-card incoming-stat">
+                            <i class="fas fa-inbox fa-2x"></i>
+                            <div class="stat-number" id="incoming-count">0</div>
+                            <p>نامه وارده</p>
+                        </div>
+                        
+                        <div class="stat-card outgoing-stat">
+                            <i class="fas fa-paper-plane fa-2x"></i>
+                            <div class="stat-number" id="outgoing-count">0</div>
+                            <p>نامه صادره</p>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i class="fas fa-archive fa-2x"></i>
+                            <div class="stat-number" id="total-count">0</div>
+                            <p>کل نامه‌ها</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-letters">
+                        <h3><i class="fas fa-history"></i> آخرین نامه‌ها</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>شماره نامه</th>
+                                        <th>موضوع</th>
+                                        <th>نوع</th>
+                                        <th>تاریخ</th>
+                                        <th>پیوست‌ها</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-letters-table">
+                                    <!-- داده‌ها با JS پر می‌شوند -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ثبت نامه جدید -->
+                <section id="new-letter" class="content-section">
+                    <h2 class="section-title"><i class="fas fa-pen-fancy"></i> ثبت نامه جدید</h2>
+                    
+                    <form id="letterForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="letterType">نوع نامه *</label>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="incoming" name="letterType" value="incoming" checked>
+                                        <label for="incoming">وارده</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="outgoing" name="letterType" value="outgoing">
+                                        <label for="outgoing">صادره</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="letterNumber">شماره نامه *</label>
+                                <input type="text" id="letterNumber" required placeholder="مثال: ۱۴۰۲/۱۲۵">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="letterDate">تاریخ نامه *</label>
+                                <input type="text" id="letterDate" required placeholder="۱۴۰۲/۰۵/۱۵">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="letterSubject">موضوع نامه *</label>
+                                <input type="text" id="letterSubject" required placeholder="موضوع نامه را وارد کنید">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="letterDescription">توضیحات</label>
+                            <textarea id="letterDescription" rows="4" placeholder="توضیحات تکمیلی درباره نامه"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>بارگذاری فایل پیوست</label>
+                            <div class="file-upload" id="fileUploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                                <p>برای آپلود فایل کلیک کنید یا فایل را اینجا رها کنید</p>
+                                <small>فرمت‌های مجاز: PDF, JPG, PNG, DOC, DOCX (حداکثر ۱۰ مگابایت)</small>
+                                <input type="file" id="fileInput" multiple style="display: none;">
+                            </div>
+                            <div id="fileList"></div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i>ذخیره نامه</button>
+                            <button type="reset" class="btn btn-secondary"><i class="fas fa-redo"></i>پاک کردن فرم</button>
+                        </div>
+                    </form>
+                </section>
+                
+                <!-- نامه‌های وارده -->
+                <section id="incoming-letters" class="content-section">
+                    <h2 class="section-title"><i class="fas fa-inbox"></i> نامه‌های وارده</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شماره نامه</th>
+                                    <th>موضوع</th>
+                                    <th>تاریخ</th>
+                                    <th>پیوست‌ها</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incoming-letters-table">
+                                <!-- داده‌ها با JS پر می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- نامه‌های صادره -->
+                <section id="outgoing-letters" class="content-section">
+                    <h2 class="section-title"><i class="fas fa-paper-plane"></i> نامه‌های صادره</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شماره نامه</th>
+                                    <th>موضوع</th>
+                                    <th>تاریخ</th>
+                                    <th>پیوست‌ها</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="outgoing-letters-table">
+                                <!-- داده‌ها با JS پر می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- جستجوی نامه -->
+                <section id="search" class="content-section">
+                    <h2 class="section-title"><i class="fas fa-search"></i> جستجوی نامه</h2>
+                    
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="جستجو بر اساس موضوع، شماره نامه یا توضیحات...">
+                        <button class="btn btn-primary" id="searchButton"><i class="fas fa-search"></i>جستجو</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شماره نامه</th>
+                                    <th>موضوع</th>
+                                    <th>نوع</th>
+                                    <th>تاریخ</th>
+                                    <th>پیوست‌ها</th>
+                                </tr>
+                            </thead>
+                            <tbody id="search-results-table">
+                                <!-- نتایج جستجو با JS پر می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- پشتیبان‌گیری و بازیابی -->
+                <section id="backup" class="content-section">
+                    <h2 class="section-title"><i class="fas fa-database"></i> پشتیبان‌گیری و بازیابی</h2>
+                    
+                    <div class="backup-options">
+                        <div class="backup-card">
+                            <i class="fas fa-file-export fa-3x" style="color: var(--secondary-color);"></i>
+                            <h3>صدور پشتیبان</h3>
+                            <p>ذخیره تمامی اطلاعات دبیرخانه در یک فایل JSON</p>
+                            <button class="btn btn-success" id="exportBackup"><i class="fas fa-download"></i>دریافت پشتیبان</button>
+                        </div>
+                        
+                        <div class="backup-card">
+                            <i class="fas fa-file-import fa-3x" style="color: var(--primary-color);"></i>
+                            <h3>بارگذاری پشتیبان</h3>
+                            <p>بارگذاری فایل پشتیبان قبلی برای مشاهده</p>
+                            <button class="btn btn-primary" id="importBackup"><i class="fas fa-upload"></i>بارگذاری فایل</button>
+                            <input type="file" id="backupFileInput" accept=".json" style="display: none;">
+                        </div>
+                        
+                        <div class="backup-card">
+                            <i class="fas fa-history fa-3x" style="color: var(--warning-color);"></i>
+                            <h3>بازیابی اطلاعات</h3>
+                            <p>بازگردانی اطلاعات از فایل پشتیبان</p>
+                            <button class="btn btn-warning" id="restoreBackup"><i class="fas fa-redo"></i>بازیابی اطلاعات</button>
+                        </div>
+                    </div>
+                    
+                    <div class="backup-history" style="margin-top: 40px;">
+                        <h3><i class="fas fa-history"></i> تاریخچه پشتیبان‌گیری</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>تاریخ پشتیبان</th>
+                                        <th>تعداد نامه‌ها</th>
+                                        <th>عملیات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="backup-history-table">
+                                    <!-- تاریخچه پشتیبان‌گیری با JS پر می‌شوند -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- مودال نمایش پیوست‌ها -->
+    <div id="attachmentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>فایل‌های پیوست</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalLetterInfo"></div>
+                <h4>فایل‌های پیوست:</h4>
+                <ul id="attachmentsList" class="attachments-list">
+                    <!-- لیست فایل‌های پیوست -->
+                </ul>
+                <div id="noAttachments" class="no-attachments" style="display: none;">
+                    <i class="fas fa-paperclip fa-2x" style="color: #ccc;"></i>
+                    <p>این نامه فایل پیوست ندارد</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مودال تایید حذف -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تایید حذف نامه</h3>
+                <button class="modal-close" id="deleteModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteMessage">آیا از حذف این نامه مطمئن هستید؟ این عمل غیرقابل بازگشت است.</p>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button id="confirmDelete" class="btn btn-danger"><i class="fas fa-trash"></i> حذف نامه</button>
+                    <button id="cancelDelete" class="btn btn-secondary"><i class="fas fa-times"></i> انصراف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // داده‌های نمونه برای سیستم دبیرخانه
+        let letters = JSON.parse(localStorage.getItem('secretariatLetters')) || [
+            {
+                id: 1,
+                type: 'incoming',
+                number: '۱۴۰۲/۱۲۵',
+                subject: 'درخواست ارائه گزارش عملکرد',
+                date: '۱۴۰۲/۰۵/۱۵',
+                description: 'ارائه گزارش عملکرد سه ماهه اول سال',
+                files: ['گزارش-عملکرد.pdf'],
+                registerDate: new Date().toISOString()
+            },
+            {
+                id: 2,
+                type: 'outgoing',
+                number: '۱۴۰۲/۰۸۳',
+                subject: 'اعلام برگزاری جلسه کارکنان',
+                date: '۱۴۰۲/۰۵/۱۸',
+                description: 'جلسه کارکنان روز چهارشنبه ساعت ۱۰ صبح',
+                files: ['دعوتنامه-جلسه.pdf', 'لیست-حضور.docx'],
+                registerDate: new Date().toISOString()
+            },
+            {
+                id: 3,
+                type: 'incoming',
+                number: '۱۴۰۲/۰۹۲',
+                subject: 'ابلاغ بخشنامه جدید',
+                date: '۱۴۰۲/۰۵/۲۰',
+                description: 'ابلاغ بخشنامه جدید در مورد دورکاری',
+                files: ['بخشنامه-دورکاری.pdf'],
+                registerDate: new Date().toISOString()
+            },
+            {
+                id: 4,
+                type: 'outgoing',
+                number: '۱۴۰۲/۱۰۵',
+                subject: 'ارسال صورتجلسه',
+                date: '۱۴۰۲/۰۵/۲۲',
+                description: 'ارسال صورتجلسه جلسه مدیران',
+                files: [],
+                registerDate: new Date().toISOString()
+            }
+        ];
+
+        let backupHistory = JSON.parse(localStorage.getItem('backupHistory')) || [
+            {
+                date: '۱۴۰۲/۰۵/۱۰',
+                time: '۱۴:۳۰',
+                letterCount: 2
+            }
+        ];
+
+        // عناصر DOM
+        const menuButtons = document.querySelectorAll('.menu button');
+        const contentSections = document.querySelectorAll('.content-section');
+        const letterForm = document.getElementById('letterForm');
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const exportBackupBtn = document.getElementById('exportBackup');
+        const importBackupBtn = document.getElementById('importBackup');
+        const restoreBackupBtn = document.getElementById('restoreBackup');
+        const backupFileInput = document.getElementById('backupFileInput');
+        const notification = document.getElementById('notification');
+        const attachmentsModal = document.getElementById('attachmentsModal');
+        const modalClose = document.getElementById('modalClose');
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteModalClose = document.getElementById('deleteModalClose');
+        const confirmDelete = document.getElementById('confirmDelete');
+        const cancelDelete = document.getElementById('cancelDelete');
+        const deleteMessage = document.getElementById('deleteMessage');
+        
+        // فایل‌های آپلود شده موقت
+        let uploadedFiles = [];
+        
+        // متغیرهای موقت برای حذف
+        let letterToDelete = null;
+
+        // تاریخ امروز به شمسی
+        function getTodayDate() {
+            const today = new Date();
+            const year = today.getFullYear() - 621; // تبدیل به شمسی تقریبی
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        }
+
+        // رویدادهای منو
+        menuButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // حذف کلاس active از همه دکمه‌ها
+                menuButtons.forEach(item => item.classList.remove('active'));
+                
+                // اضافه کردن کلاس active به دکمه کلیک شده
+                button.classList.add('active');
+                
+                // مخفی کردن همه بخش‌ها
+                contentSections.forEach(section => section.classList.remove('active'));
+                
+                // نمایش بخش مرتبط
+                const sectionId = button.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                
+                // اگر بخش داشبورد است، آمار را به‌روزرسانی کن
+                if (sectionId === 'dashboard') {
+                    updateDashboard();
+                }
+                
+                // اگر بخش نامه‌های وارده است، جدول را به‌روزرسانی کن
+                if (sectionId === 'incoming-letters') {
+                    updateIncomingLettersTable();
+                }
+                
+                // اگر بخش نامه‌های صادره است، جدول را به‌روزرسانی کن
+                if (sectionId === 'outgoing-letters') {
+                    updateOutgoingLettersTable();
+                }
+                
+                // اگر بخش جستجو است، فیلد جستجو را خالی کن
+                if (sectionId === 'search') {
+                    searchInput.value = '';
+                    clearSearchResults();
+                }
+            });
+        });
+
+        // آپلود فایل
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        // Drag and drop برای آپلود فایل
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'var(--primary-color)';
+            fileUploadArea.style.backgroundColor = '#f0f7ff';
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.style.borderColor = 'var(--border-color)';
+            fileUploadArea.style.backgroundColor = '';
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.style.borderColor = 'var(--border-color)';
+            fileUploadArea.style.backgroundColor = '';
+            
+            if (e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        function handleFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // بررسی حجم فایل (حداکثر ۱۰ مگابایت)
+                if (file.size > 10 * 1024 * 1024) {
+                    showNotification('حجم فایل ' + file.name + ' بیش از حد مجاز است (۱۰ مگابایت)', 'error');
+                    continue;
+                }
+                
+                // بررسی نوع فایل
+                const validTypes = ['application/pdf', 'image/jpeg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!validTypes.includes(file.type)) {
+                    showNotification('فرمت فایل ' + file.name + ' مجاز نیست', 'error');
+                    continue;
+                }
+                
+                uploadedFiles.push(file);
+            }
+            
+            updateFileList();
+        }
+
+        function updateFileList() {
+            fileList.innerHTML = '';
+            
+            if (uploadedFiles.length === 0) {
+                return;
+            }
+            
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.style = 'display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 6px; margin-bottom: 8px;';
+                
+                const fileSize = (file.size / 1024).toFixed(2);
+                
+                fileItem.innerHTML = `
+                    <div>
+                        <i class="fas fa-paperclip file-icon"></i>
+                        <strong>${file.name}</strong>
+                        <small> (${fileSize} KB)</small>
+                    </div>
+                    <button onclick="removeFile(${index})" style="background:none; border:none; color:red; cursor:pointer"><i class="fas fa-times"></i></button>
+                `;
+                
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        // حذف فایل
+        window.removeFile = function(index) {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+        };
+
+        // ثبت نامه جدید
+        letterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const letterType = document.querySelector('input[name="letterType"]:checked').value;
+            const letterNumber = document.getElementById('letterNumber').value;
+            const letterDate = document.getElementById('letterDate').value || getTodayDate();
+            const letterSubject = document.getElementById('letterSubject').value;
+            const letterDescription = document.getElementById('letterDescription').value;
+            
+            // ایجاد نامه جدید
+            const newLetter = {
+                id: letters.length > 0 ? Math.max(...letters.map(l => l.id)) + 1 : 1,
+                type: letterType,
+                number: letterNumber,
+                subject: letterSubject,
+                date: letterDate,
+                description: letterDescription,
+                files: uploadedFiles.map(file => file.name),
+                registerDate: new Date().toISOString()
+            };
+            
+            // ذخیره نامه
+            letters.push(newLetter);
+            saveToLocalStorage();
+            
+            // نمایش پیام موفقیت
+            showNotification('نامه با موفقیت ثبت شد', 'success');
+            
+            // ریست فرم
+            letterForm.reset();
+            uploadedFiles = [];
+            updateFileList();
+            
+            // تنظیم مجدد تاریخ به امروز
+            document.getElementById('letterDate').value = getTodayDate();
+            
+            // به‌روزرسانی داشبورد
+            updateDashboard();
+            
+            // اگر در بخش نامه‌های وارده/صادره هستیم، جداول را به‌روزرسانی کنیم
+            const activeSection = document.querySelector('.content-section.active').id;
+            if (activeSection === 'incoming-letters' && letterType === 'incoming') {
+                updateIncomingLettersTable();
+            } else if (activeSection === 'outgoing-letters' && letterType === 'outgoing') {
+                updateOutgoingLettersTable();
+            }
+        });
+
+        // جستجوی نامه
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (query === '') {
+                showNotification('لطفاً عبارت جستجو را وارد کنید', 'info');
+                return;
+            }
+            
+            const results = letters.filter(letter => 
+                letter.subject.toLowerCase().includes(query) ||
+                letter.number.toLowerCase().includes(query) ||
+                letter.description.toLowerCase().includes(query)
+            );
+            
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            const tableBody = document.getElementById('search-results-table');
+            tableBody.innerHTML = '';
+            
+            if (results.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px;">
+                            <i class="fas fa-search" style="font-size: 2rem; color: #999; margin-bottom: 15px; display: block;"></i>
+                            <p>هیچ نامه‌ای با عبارت جستجو شده یافت نشد</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            results.forEach(letter => {
+                const row = document.createElement('tr');
+                
+                const typeLabel = letter.type === 'incoming' ? 
+                    '<span class="letter-type incoming">وارده</span>' : 
+                    '<span class="letter-type outgoing">صادره</span>';
+                
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${typeLabel}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            showNotification(`تعداد ${results.length} نامه یافت شد`, 'success');
+        }
+
+        function clearSearchResults() {
+            const tableBody = document.getElementById('search-results-table');
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 30px; color: #999;">
+                        لطفاً عبارت جستجو را وارد کنید
+                    </td>
+                </tr>
+            `;
+        }
+
+        // پشتیبان‌گیری
+        exportBackupBtn.addEventListener('click', () => {
+            const dataStr = JSON.stringify({
+                letters: letters,
+                backupDate: new Date().toISOString(),
+                backupDatePersian: getTodayDate()
+            }, null, 2);
+            
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `پشتیبان-دبیرخانه-${getTodayDate().replace(/\//g, '-')}.json`;
+            link.click();
+            
+            // اضافه کردن به تاریخچه پشتیبان‌گیری
+            const backupEntry = {
+                date: getTodayDate(),
+                time: new Date().toLocaleTimeString('fa-IR'),
+                letterCount: letters.length
+            };
+            
+            backupHistory.unshift(backupEntry);
+            localStorage.setItem('backupHistory', JSON.stringify(backupHistory));
+            
+            // به‌روزرسانی جدول تاریخچه
+            updateBackupHistoryTable();
+            
+            showNotification('پشتیبان با موفقیت دریافت شد', 'success');
+        });
+
+        // بارگذاری پشتیبان
+        importBackupBtn.addEventListener('click', () => {
+            backupFileInput.click();
+        });
+
+        backupFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length === 0) return;
+            
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = (event) => {
+                try {
+                    const backupData = JSON.parse(event.target.result);
+                    
+                    if (!backupData.letters) {
+                        throw new Error('فرمت فایل پشتیبان نامعتبر است');
+                    }
+                    
+                    const backupDate = backupData.backupDatePersian || 'نامشخص';
+                    const letterCount = backupData.letters.length;
+                    
+                    if (confirm(`فایل پشتیبان حاوی ${letterCount} نامه (تاریخ پشتیبان: ${backupDate}) است. آیا می‌خواهید این اطلاعات را مشاهده کنید؟`)) {
+                        displayBackupPreview(backupData.letters);
+                        showNotification('اطلاعات پشتیبان با موفقیت بارگذاری شد', 'success');
+                    }
+                } catch (error) {
+                    showNotification('خطا در خواندن فایل پشتیبان', 'error');
+                }
+            };
+            
+            reader.readAsText(file);
+        });
+
+        // بازیابی اطلاعات
+        restoreBackupBtn.addEventListener('click', () => {
+            if (confirm('آیا مطمئن هستید که می‌خواهید اطلاعات فعلی با اطلاعات پشتیبان جایگزین شود؟ این عمل غیرقابل بازگشت است.')) {
+                backupFileInput.click();
+                
+                const tempHandler = (e) => {
+                    if (e.target.files.length === 0) return;
+                    
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    
+                    reader.onload = (event) => {
+                        try {
+                            const backupData = JSON.parse(event.target.result);
+                            
+                            if (!backupData.letters) {
+                                throw new Error('فرمت فایل پشتیبان نامعتبر است');
+                            }
+                            
+                            // جایگزینی اطلاعات
+                            letters = backupData.letters;
+                            saveToLocalStorage();
+                            
+                            // به‌روزرسانی همه جداول
+                            updateDashboard();
+                            updateIncomingLettersTable();
+                            updateOutgoingLettersTable();
+                            
+                            showNotification('اطلاعات با موفقیت از پشتیبان بازیابی شدند', 'success');
+                            
+                            // حذف رویداد موقت
+                            backupFileInput.removeEventListener('change', tempHandler);
+                        } catch (error) {
+                            showNotification('خطا در بازیابی اطلاعات', 'error');
+                        }
+                    };
+                    
+                    reader.readAsText(file);
+                };
+                
+                backupFileInput.addEventListener('change', tempHandler);
+            }
+        });
+
+        // نمایش پیش‌نمایش پشتیبان
+        function displayBackupPreview(backupLetters) {
+            // نمایش در جدول نامه‌های وارده
+            const incomingTable = document.getElementById('incoming-letters-table');
+            incomingTable.innerHTML = '';
+            
+            const incomingLetters = backupLetters.filter(l => l.type === 'incoming');
+            incomingLetters.forEach(letter => {
+                const row = document.createElement('tr');
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                    
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333; margin-left: 5px;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="requestDeleteLetter(${letter.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                incomingTable.appendChild(row);
+            });
+            
+            // نمایش در جدول نامه‌های صادره
+            const outgoingTable = document.getElementById('outgoing-letters-table');
+            outgoingTable.innerHTML = '';
+            
+            const outgoingLetters = backupLetters.filter(l => l.type === 'outgoing');
+            outgoingLetters.forEach(letter => {
+                const row = document.createElement('tr');
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                    
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333; margin-left: 5px;">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="requestDeleteLetter(${letter.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                outgoingTable.appendChild(row);
+            });
+            
+            // به‌روزرسانی آمار
+            document.getElementById('incoming-count').textContent = incomingLetters.length;
+            document.getElementById('outgoing-count').textContent = outgoingLetters.length;
+            document.getElementById('total-count').textContent = backupLetters.length;
+        }
+
+        // به‌روزرسانی داشبورد
+        function updateDashboard() {
+            const incomingCount = letters.filter(l => l.type === 'incoming').length;
+            const outgoingCount = letters.filter(l => l.type === 'outgoing').length;
+            const totalCount = letters.length;
+            
+            document.getElementById('incoming-count').textContent = incomingCount;
+            document.getElementById('outgoing-count').textContent = outgoingCount;
+            document.getElementById('total-count').textContent = totalCount;
+            
+            // به‌روزرسانی جدول آخرین نامه‌ها
+            const recentLettersTable = document.getElementById('recent-letters-table');
+            recentLettersTable.innerHTML = '';
+            
+            // مرتب کردن نامه‌ها بر اساس تاریخ ثبت (جدیدترین اول)
+            const sortedLetters = [...letters].sort((a, b) => 
+                new Date(b.registerDate) - new Date(a.registerDate)
+            ).slice(0, 5);
+            
+            if (sortedLetters.length === 0) {
+                recentLettersTable.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px;">
+                            <i class="fas fa-inbox" style="font-size: 2rem; color: #999; margin-bottom: 15px; display: block;"></i>
+                            <p>هیچ نامه‌ای ثبت نشده است</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            sortedLetters.forEach(letter => {
+                const row = document.createElement('tr');
+                
+                const typeLabel = letter.type === 'incoming' ? 
+                    '<span class="letter-type incoming">وارده</span>' : 
+                    '<span class="letter-type outgoing">صادره</span>';
+                
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${typeLabel}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                `;
+                
+                recentLettersTable.appendChild(row);
+            });
+        }
+
+        // به‌روزرسانی جدول نامه‌های وارده
+        function updateIncomingLettersTable() {
+            const tableBody = document.getElementById('incoming-letters-table');
+            tableBody.innerHTML = '';
+            
+            const incomingLetters = letters.filter(l => l.type === 'incoming');
+            
+            if (incomingLetters.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px;">
+                            <i class="fas fa-inbox" style="font-size: 2rem; color: #999; margin-bottom: 15px; display: block;"></i>
+                            <p>هیچ نامه وارده‌ای ثبت نشده است</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            incomingLetters.forEach(letter => {
+                const row = document.createElement('tr');
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                    
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333; margin-left: 5px;">
+                            <i class="fas fa-eye"></i> مشاهده
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="requestDeleteLetter(${letter.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // به‌روزرسانی جدول نامه‌های صادره
+        function updateOutgoingLettersTable() {
+            const tableBody = document.getElementById('outgoing-letters-table');
+            tableBody.innerHTML = '';
+            
+            const outgoingLetters = letters.filter(l => l.type === 'outgoing');
+            
+            if (outgoingLetters.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 30px;">
+                            <i class="fas fa-paper-plane" style="font-size: 2rem; color: #999; margin-bottom: 15px; display: block;"></i>
+                            <p>هیچ نامه صادره‌ای ثبت نشده است</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            outgoingLetters.forEach(letter => {
+                const row = document.createElement('tr');
+                const attachmentsBtn = letter.files && letter.files.length > 0 ? 
+                    `<button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333;">
+                        <i class="fas fa-paperclip"></i> ${letter.files.length} فایل
+                    </button>` : 
+                    '<span style="color: #999;">بدون پیوست</span>';
+                    
+                row.innerHTML = `
+                    <td>${letter.number}</td>
+                    <td>${letter.subject}</td>
+                    <td>${letter.date}</td>
+                    <td>${attachmentsBtn}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="showAttachments(${letter.id})" style="background: #f0f0f0; color: #333; margin-left: 5px;">
+                            <i class="fas fa-eye"></i> مشاهده
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="requestDeleteLetter(${letter.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // به‌روزرسانی جدول تاریخچه پشتیبان‌گیری
+        function updateBackupHistoryTable() {
+            const tableBody = document.getElementById('backup-history-table');
+            tableBody.innerHTML = '';
+            
+            if (backupHistory.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="3" style="text-align: center; padding: 30px;">
+                            <p>هیچ تاریخچه پشتیبان‌گیری وجود ندارد</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            backupHistory.forEach(backup => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${backup.date} ساعت ${backup.time}</td>
+                    <td>${backup.letterCount} نامه</td>
+                    <td>
+                        <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">
+                            جزئیات
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // نمایش پیوست‌های نامه
+        window.showAttachments = function(id) {
+            const letter = letters.find(l => l.id === id);
+            
+            if (!letter) {
+                showNotification('نامه مورد نظر یافت نشد', 'error');
+                return;
+            }
+            
+            const modalLetterInfo = document.getElementById('modalLetterInfo');
+            const attachmentsList = document.getElementById('attachmentsList');
+            const noAttachments = document.getElementById('noAttachments');
+            
+            // پر کردن اطلاعات نامه
+            modalLetterInfo.innerHTML = `
+                <p><strong>شماره نامه:</strong> ${letter.number}</p>
+                <p><strong>موضوع:</strong> ${letter.subject}</p>
+                <p><strong>نوع:</strong> ${letter.type === 'incoming' ? 'وارده' : 'صادره'}</p>
+                <p><strong>تاریخ:</strong> ${letter.date}</p>
+                <hr>
+            `;
+            
+            // نمایش پیوست‌ها
+            attachmentsList.innerHTML = '';
+            
+            if (letter.files && letter.files.length > 0) {
+                noAttachments.style.display = 'none';
+                attachmentsList.style.display = 'block';
+                
+                letter.files.forEach((file, index) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div>
+                            <i class="fas fa-file"></i>
+                            ${file}
+                        </div>
+                        <button class="btn btn-sm" style="background: #f0f0f0; color: #333;" onclick="downloadAttachment('${file}')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    `;
+                    attachmentsList.appendChild(li);
+                });
+            } else {
+                noAttachments.style.display = 'block';
+                attachmentsList.style.display = 'none';
+            }
+            
+            // نمایش مودال
+            attachmentsModal.classList.add('active');
+        };
+
+        // درخواست حذف نامه
+        window.requestDeleteLetter = function(id) {
+            const letter = letters.find(l => l.id === id);
+            
+            if (!letter) {
+                showNotification('نامه مورد نظر یافت نشد', 'error');
+                return;
+            }
+            
+            letterToDelete = id;
+            deleteMessage.innerHTML = `آیا از حذف نامه <strong>${letter.number}</strong> با موضوع <strong>"${letter.subject}"</strong> مطمئن هستید؟ این عمل غیرقابل بازگشت است.`;
+            deleteModal.classList.add('active');
+        };
+
+        // تایید حذف نامه
+        confirmDelete.addEventListener('click', () => {
+            if (letterToDelete) {
+                const index = letters.findIndex(l => l.id === letterToDelete);
+                if (index !== -1) {
+                    letters.splice(index, 1);
+                    saveToLocalStorage();
+                    
+                    // به‌روزرسانی همه جداول
+                    updateDashboard();
+                    updateIncomingLettersTable();
+                    updateOutgoingLettersTable();
+                    
+                    showNotification('نامه با موفقیت حذف شد', 'success');
+                }
+                
+                letterToDelete = null;
+                deleteModal.classList.remove('active');
+            }
+        });
+
+        // انصراف از حذف
+        cancelDelete.addEventListener('click', () => {
+            letterToDelete = null;
+            deleteModal.classList.remove('active');
+        });
+
+        // بستن مودال‌ها
+        modalClose.addEventListener('click', () => {
+            attachmentsModal.classList.remove('active');
+        });
+
+        deleteModalClose.addEventListener('click', () => {
+            letterToDelete = null;
+            deleteModal.classList.remove('active');
+        });
+
+        // بستن مودال با کلیک خارج از آن
+        window.addEventListener('click', (e) => {
+            if (e.target === attachmentsModal) {
+                attachmentsModal.classList.remove('active');
+            }
+            if (e.target === deleteModal) {
+                letterToDelete = null;
+                deleteModal.classList.remove('active');
+            }
+        });
+
+        // شبیه‌سازی دانلود فایل پیوست
+        window.downloadAttachment = function(filename) {
+            showNotification(`دانلود فایل "${filename}" آغاز شد`, 'info');
+            // در نسخه واقعی، اینجا باید لینک دانلود واقعی فایل را ایجاد کنید
+        };
+
+        // ذخیره در localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('secretariatLetters', JSON.stringify(letters));
+        }
+
+        // نمایش نوتیفیکیشن
+        function showNotification(message, type = 'info') {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // مقداردهی اولیه
+        function init() {
+            updateDashboard();
+            updateIncomingLettersTable();
+            updateOutgoingLettersTable();
+            updateBackupHistoryTable();
+            
+            // تنظیم تاریخ امروز در فیلد تاریخ
+            document.getElementById('letterDate').value = getTodayDate();
+            
+            // تنظیم رویداد برای همه دکمه‌ها
+            console.log('سیستم دبیرخانه با موفقیت بارگذاری شد!');
+            console.log('تعداد نامه‌های ذخیره شده:', letters.length);
+        }
+
+        // اجرای مقداردهی اولیه بعد از لود صفحه
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
